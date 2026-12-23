@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MA Auto Gallery - بيع واستيراد السيارات">
+    <meta name="author" content="MA Auto Gallery">
+
+    <title>MA Auto Gallery</title>
+
+    <!-- Bootstrap is used for the responsive filters and vehicle grid in the Cars page. -->
+    <link id="carsBootstrap" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="not all">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="site-nav">
+        <div class="site-container nav-shell">
+
+            <a class="site-brand" href="#home">
+               <img src="images/logo.png" class="logo-img" alt="MA Auto Gallery">
+                <span>AUTO GALLERY</span>
+            </a>
+
+            <button id="menuToggle" class="menu-toggle" type="button"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Menu">
+                <span class="menu-toggle-icon"></span>
+            </button>
+
+            <div class="site-menu" id="mainNavbar">
+                <ul class="site-links">
+
+                    <li class="site-item">
+                        <a class="site-link" href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                    </li>
+
+                    <li class="site-item">
+                        <a class="site-link" href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+                    </li>
+
+                    <li class="site-item">
+                        <a class="site-link" href="#cars" data-ar="السيارات" data-en="Cars">السيارات</a>
+                    </li>
+
+                    <li class="site-item">
+                        <a class="site-link" href="#coming" data-ar="قريباً" data-en="Coming Soon">قريباً</a>
+                    </li>
+
+                    <li class="site-item">
+                        <a class="site-link" href="#sold" data-ar="المباعة" data-en="Sold Cars">المباعة</a>
+                    </li>
+
+                    <li class="site-item">
+                        <a class="site-link" href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+                    </li>
+
+                    <li class="site-item">
+                        <a class="site-link" href="#import" data-ar="طلب استيراد" data-en="Import Request">طلب استيراد</a>
+                    </li>
+
+                    <li class="site-item">
+                        <a class="site-link" href="#tracking" data-ar="تتبّع الطلب" data-en="Track order">تتبّع الطلب</a></li><li class="site-item"><a class="site-link" href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
+                    </li>
+
+                </ul>
+
+                <div class="nav-actions">
+
+                    <a href="#favorites" class="icon-btn" aria-label="Favorites">
+                        <i class="fa-regular fa-heart"></i>
+                        <span id="favoriteCount">0</span>
+                    </a>
+
+                    <a href="#compare" class="icon-btn" aria-label="Compare">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </a>
+
+                    <button id="languageBtn" class="language-btn" type="button">
+                        EN
+                    </button>
+
+                    <a href="#login" class="icon-btn" aria-label="Admin">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section id="home" class="page active">
+
+        <div class="hero">
+<video autoplay muted loop playsinline preload="auto" poster="images/hero.jpg" src="videos/gallery.webm" aria-hidden="true"></video>
+<div class="hero-overlay"></div>
+<div class="site-container hero-content">
+<p class="hero-label" dir="ltr">MA AUTO GALLERY</p>
+<h1 data-ar="للفخامة عنوان" data-en="Luxury Lives Here">للفخامة عنوان</h1>
+<p data-ar="نستورد لك التميّز من حول العالم" data-en="Exceptional cars, sourced worldwide.">نستورد لك التميّز من حول العالم</p>
+<div class="hero-buttons">
+<a href="#cars" class="gold-btn" data-ar="استكشف السيارات" data-en="Explore cars">استكشف السيارات</a>
+<a href="#import" class="outline-btn" data-ar="اطلب سيارتك الخاصة" data-en="Request your car">اطلب سيارتك الخاصة</a>
+</div></div>
+<button id="motion" type="button" hidden></button>
+</div>
+<div class="site-container section-padding">
+
+            <h2 class="section-title"
+                data-ar="أشهر العلامات التجارية"
+                data-en="Premium Brands">
+                أشهر العلامات التجارية
+            </h2>
+
+            <div class="brands-grid">
+                <button type="button" class="brand brandTile" onclick="chooseBrand('Mercedes-Benz')" aria-label="عرض سيارات Mercedes-Benz"><span class="brandMark" aria-hidden="true">MB</span><span dir="ltr">Mercedes-Benz</span><small data-ar="استكشف السيارات" data-en="Explore vehicles">استكشف السيارات</small></button>
+                <button type="button" class="brand brandTile" onclick="chooseBrand('BMW')" aria-label="عرض سيارات BMW"><span class="brandMark" aria-hidden="true">BMW</span><span dir="ltr">BMW</span><small data-ar="استكشف السيارات" data-en="Explore vehicles">استكشف السيارات</small></button>
+                <button type="button" class="brand brandTile" onclick="chooseBrand('Audi')" aria-label="عرض سيارات Audi"><span class="brandMark" aria-hidden="true">Audi</span><span dir="ltr">Audi</span><small data-ar="استكشف السيارات" data-en="Explore vehicles">استكشف السيارات</small></button>
+                <button type="button" class="brand brandTile" onclick="chooseBrand('Range Rover')" aria-label="عرض سيارات Range Rover"><span class="brandMark" aria-hidden="true">RR</span><span dir="ltr">Range Rover</span><small data-ar="استكشف السيارات" data-en="Explore vehicles">استكشف السيارات</small></button>
+                <button type="button" class="brand brandTile" onclick="chooseBrand('Toyota')" aria-label="عرض سيارات Toyota"><span class="brandMark" aria-hidden="true">T</span><span dir="ltr">Toyota</span><small data-ar="استكشف السيارات" data-en="Explore vehicles">استكشف السيارات</small></button>
+                <button type="button" class="brand brandTile" onclick="chooseBrand('Porsche')" aria-label="عرض سيارات Porsche"><span class="brandMark" aria-hidden="true">P</span><span dir="ltr">Porsche</span><small data-ar="استكشف السيارات" data-en="Explore vehicles">استكشف السيارات</small></button>
+            </div>
+
+        </div>
+
+        <div class="site-container section-padding">
+
+            <h2 class="section-title"
+                data-ar="أحدث السيارات"
+                data-en="Latest Vehicles">
+                أحدث السيارات
+            </h2>
+
+            <div id="featuredCars" class="vehicle-grid"></div>
+
+            <div class="center-text space-top-large">
+                <a href="#cars" class="gold-btn"
+                   data-ar="عرض جميع السيارات"
+                   data-en="View All Cars">
+                    عرض جميع السيارات
+                </a>
+            </div>
+
+        </div>
+
+        <div class="statistics section-padding">
+            <div class="site-container">
+                <div class="statistics-grid center-text">
+
+                    <div>
+                        <i class="fa-solid fa-car"></i>
+                        <h3 class="counter" id="stat-available">0</h3><p data-ar="السيارات المتوفرة" data-en="Available vehicles">السيارات المتوفرة</p>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-users"></i>
+                        <h3 class="counter" id="stat-coming">0</h3><p data-ar="القادمة قريبًا" data-en="Coming soon">القادمة قريبًا</p>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-globe"></i>
+                        <h3 class="counter" id="stat-sold">0</h3><p data-ar="السيارات المباعة" data-en="Sold vehicles">السيارات المباعة</p>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-award"></i>
+                        <h3 class="counter" id="stat-requests">0</h3><p data-ar="طلبات الاستيراد" data-en="Import requests">طلبات الاستيراد</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="about" class="page section-padding"><div class="site-container"><h2 class="section-title" data-ar="من نحن" data-en="About us">من نحن</h2><div class="about-layout"><div><img class="aboutScene" src="images/atmospheres/showroom.jpg" alt="MA Auto Gallery"></div><div><div class="storyPanel"><p class="storyEyebrow" dir="ltr">MA AUTO GALLERY</p><h3 data-ar="اختيار سيارتك يبدأ بتفاصيل واضحة" data-en="Your next vehicle starts with clear details">اختيار سيارتك يبدأ بتفاصيل واضحة</h3><p data-ar="نجمع السيارات ومواصفاتها في مكان واحد، لتستكشف الخيارات وتقارن بينها وتطلب السيارة التي تناسب احتياجك وميزانيتك." data-en="Explore specifications, compare options and request a vehicle that fits your needs and budget.">نجمع السيارات ومواصفاتها في مكان واحد، لتستكشف الخيارات وتقارن بينها وتطلب السيارة التي تناسب احتياجك وميزانيتك.</p><p data-ar="من استعراض السيارات إلى تسجيل طلب الاستيراد ومتابعة حالته، صمّمنا تجربة بسيطة تساعدك في كل خطوة." data-en="From browsing vehicles to submitting and tracking an import request, follow a clear path at every step.">من استعراض السيارات إلى تسجيل طلب الاستيراد ومتابعة حالته، صمّمنا تجربة بسيطة تساعدك في كل خطوة.</p><div class="storyActions"><a class="gold-btn" href="#cars" data-ar="استكشف السيارات" data-en="Explore vehicles">استكشف السيارات</a><a class="outline-btn" href="#contact" data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</a></div></div></div></div><div class="story-grid space-top"><div><div class="storyFeature"><span>01</span><h3 data-ar="تفاصيل واضحة" data-en="Clear details">تفاصيل واضحة</h3><p data-ar="اطّلع على السنة والمحرك والمسافة والسعر." data-en="Check the year, engine, mileage and price.">اطّلع على السنة والمحرك والمسافة والسعر.</p></div></div><div><div class="storyFeature"><span>02</span><h3 data-ar="خيارات للمقارنة" data-en="Compare options">خيارات للمقارنة</h3><p data-ar="اجمع السيارات التي تهمّك في صفحة المقارنة." data-en="View selected vehicles side by side.">اجمع السيارات التي تهمّك في صفحة المقارنة.</p></div></div><div><div class="storyFeature"><span>03</span><h3 data-ar="متابعة الطلب" data-en="Order tracking">متابعة الطلب</h3><p data-ar="تابع طلبك باستخدام رقمه ورقم الهاتف." data-en="Follow your order using its number and your phone.">تابع طلبك باستخدام رقمه ورقم الهاتف.</p></div></div></div></div></section>
+
+    <!-- Bootstrap interface: available vehicles, filters, and responsive card columns. -->
+    <section id="cars" class="page section-padding bootstrap-vehicles">
+
+        <div class="container">
+
+            <h2 class="section-title"
+                data-ar="السيارات المتوفرة"
+                data-en="Available Vehicles">
+                السيارات المتوفرة
+            </h2>
+
+            <div class="filters row g-3 mb-5">
+
+                <div class="col-md-4">
+                    <input type="search"
+                           id="searchInput"
+                           class="form-control"
+                           placeholder="ابحث عن سيارة"
+                           data-placeholder-ar="ابحث عن سيارة"
+                           data-placeholder-en="Search vehicles">
+                </div>
+
+                <div class="col-md-3">
+                    <select id="brandFilter" class="form-select">
+                        <option value="all" data-ar="جميع الشركات" data-en="All Brands">جميع الشركات</option>
+                        <option value="Mercedes-Benz">Mercedes-Benz</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Audi">Audi</option>
+                        <option value="Range Rover">Range Rover</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Porsche">Porsche</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <select id="sortFilter" class="form-select">
+                        <option value="default" data-ar="الترتيب الافتراضي" data-en="Default">الترتيب الافتراضي</option>
+                        <option value="low" data-ar="السعر من الأقل" data-en="Lowest Price">السعر من الأقل</option>
+                        <option value="high" data-ar="السعر من الأعلى" data-en="Highest Price">السعر من الأعلى</option>
+                        <option value="new" data-ar="الأحدث" data-en="Newest">الأحدث</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button id="resetFilters" class="gold-btn w-100"
+                            data-ar="إعادة ضبط"
+                            data-en="Reset">
+                        إعادة ضبط
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="row g-3 mb-3">
+<div class="col-md-6"><label for="minPrice" data-ar="السعر من (د.ل)" data-en="Minimum price (LYD)">السعر من (د.ل)</label><input type="number" min="0" step="1" id="minPrice" class="form-control" placeholder="0" oninput="filterCars()"></div>
+<div class="col-md-6"><label for="maxPrice" data-ar="السعر إلى (د.ل)" data-en="Maximum price (LYD)">السعر إلى (د.ل)</label><input type="number" min="0" step="1" id="maxPrice" class="form-control" oninput="filterCars()"></div>
+</div>
+<p id="searchSummary" role="status" aria-live="polite"></p>
+<div id="noSearchResults" class="searchEmpty" hidden>
+<h3 data-ar="لا توجد سيارات تطابق البحث" data-en="No matching vehicles">لا توجد سيارات تطابق البحث</h3>
+<p data-ar="جرّب اسمًا مختلفًا أو وسّع نطاق السعر." data-en="Try another name or a wider price range.">جرّب اسمًا مختلفًا أو وسّع نطاق السعر.</p>
+<button type="button" class="gold-btn" onclick="document.getElementById('resetFilters').click()" data-ar="عرض جميع السيارات" data-en="Show all vehicles">عرض جميع السيارات</button>
+</div>
+<div id="carsContainer" class="row g-4"></div>
+
+        </div>
+    </section>
+
+    <section id="details" class="page section-padding">
+        <div class="site-container">
+            <div id="carDetails"></div>
+        </div>
+    </section>
+
+    <section id="coming" class="page section-padding">
+        <div class="site-container">
+            <h2 class="section-title"
+                data-ar="السيارات القادمة قريباً"
+                data-en="Coming Soon">
+                السيارات القادمة قريباً
+            </h2>
+
+            <div id="comingCars" class="vehicle-grid"></div>
+        </div>
+    </section>
+
+    <section id="sold" class="page section-padding">
+        <div class="site-container">
+            <h2 class="section-title"
+                data-ar="السيارات المباعة"
+                data-en="Sold Vehicles">
+                السيارات المباعة
+            </h2>
+
+            <div id="soldCars" class="vehicle-grid"></div>
+        </div>
+    </section>
+
+    <section id="favorites" class="page section-padding">
+        <div class="site-container">
+            <h2 class="section-title"
+                data-ar="السيارات المفضلة"
+                data-en="Favorite Vehicles">
+                السيارات المفضلة
+            </h2>
+
+            <div id="favoritesContainer" class="vehicle-grid"></div>
+        </div>
+    </section>
+
+    <section id="compare" class="page section-padding">
+        <div class="site-container">
+
+            <h2 class="section-title"
+                data-ar="مقارنة السيارات"
+                data-en="Compare Vehicles">
+                مقارنة السيارات
+            </h2>
+
+            <div class="table-scroll">
+                <table class="site-table center-text">
+                    <tbody id="compareTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="services" class="page section-padding"><div class="site-container"><h2 class="section-title" data-ar="خدماتنا" data-en="Our services">خدماتنا</h2><p class="serviceIntro" data-ar="اختر الخدمة التي تحتاجها وخذ الخطوة التالية من هنا." data-en="Choose the service you need and take the next step.">اختر الخدمة التي تحتاجها وخذ الخطوة التالية من هنا.</p><div class="services-grid"><div><div class="serviceTile"><img src="images/atmospheres/showroom.jpg" alt="Vehicle sales" loading="lazy"><div class="serviceCopy"><h3 data-ar="بيع السيارات" data-en="Vehicle sales">بيع السيارات</h3><p data-ar="استكشف السيارات ومواصفاتها وأسعارها." data-en="Explore vehicle specifications and prices.">استكشف السيارات ومواصفاتها وأسعارها.</p><a class="outline-btn" href="#cars" data-ar="عرض السيارات" data-en="View vehicles">عرض السيارات</a></div></div></div><div><div class="serviceTile"><img src="images/atmospheres/shipping.jpg" alt="Import to order" loading="lazy"><div class="serviceCopy"><h3 data-ar="الاستيراد حسب الطلب" data-en="Import to order">الاستيراد حسب الطلب</h3><p data-ar="حدّد الماركة والموديل والسنة والميزانية." data-en="Specify the make, model, year and budget.">حدّد الماركة والموديل والسنة والميزانية.</p><a class="outline-btn" href="#import" data-ar="اطلب سيارتك" data-en="Request a vehicle">اطلب سيارتك</a></div></div></div><div><div class="serviceTile"><img src="images/atmospheres/inspection.jpg" alt="Pre-purchase inspection" loading="lazy"><div class="serviceCopy"><h3 data-ar="الفحص قبل الشراء" data-en="Pre-purchase inspection">الفحص قبل الشراء</h3><p data-ar="استفسر عن فحص السيارة قبل اتخاذ قرارك." data-en="Ask about inspecting a vehicle before deciding.">استفسر عن فحص السيارة قبل اتخاذ قرارك.</p><a class="outline-btn" href="#contact" data-ar="استفسر عن الفحص" data-en="Ask about inspection">استفسر عن الفحص</a></div></div></div><div><div class="serviceTile"><img src="images/atmospheres/port.jpg" alt="Shipping and customs" loading="lazy"><div class="serviceCopy"><h3 data-ar="الشحن والتخليص" data-en="Shipping and customs">الشحن والتخليص</h3><p data-ar="استفسر عن ترتيبات النقل والتخليص لطلبك." data-en="Ask about transport and customs arrangements.">استفسر عن ترتيبات النقل والتخليص لطلبك.</p><a class="outline-btn" href="#contact" data-ar="اسأل عن الشحن" data-en="Ask about shipping">اسأل عن الشحن</a></div></div></div><div><div class="serviceTile"><img src="images/atmospheres/workshop.jpg" alt="After-sales enquiries" loading="lazy"><div class="serviceCopy"><h3 data-ar="خدمات ما بعد البيع" data-en="After-sales enquiries">خدمات ما بعد البيع</h3><p data-ar="تواصل معنا للاستفسار عن الصيانة وقطع الغيار." data-en="Contact us with maintenance and spare-parts enquiries.">تواصل معنا للاستفسار عن الصيانة وقطع الغيار.</p><a class="outline-btn" href="#contact" data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</a></div></div></div><div><div class="serviceTile"><img src="images/atmospheres/handover.jpg" alt="Order follow-up" loading="lazy"><div class="serviceCopy"><h3 data-ar="متابعة حتى التسليم" data-en="Order follow-up">متابعة حتى التسليم</h3><p data-ar="اطّلع على حالة طلبك ومراحل تجهيزه." data-en="View your order status and preparation stages.">اطّلع على حالة طلبك ومراحل تجهيزه.</p><a class="outline-btn" href="#tracking" data-ar="تتبّع طلبك" data-en="Track your order">تتبّع طلبك</a></div></div></div></div></div></section>
+
+    <section id="import" class="page section-padding">
+
+        <div class="site-container">
+
+            <h2 class="section-title"
+                data-ar="اطلب استيراد سيارتك"
+                data-en="Import Your Car">
+                اطلب استيراد سيارتك
+            </h2>
+
+            <form id="importForm" class="custom-form">
+<p data-ar="حدّد السيارة والميزانية، ثم راجع بياناتك قبل تأكيد الطلب." data-en="Choose the vehicle and budget, then check your details before confirming.">حدّد السيارة والميزانية، ثم راجع بياناتك قبل تأكيد الطلب.</p>
+
+<div id="importStatus" role="status" aria-live="polite"></div>
+
+                <label for="customerName" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+                <input id="customerName" minlength="2" maxlength="80" autocomplete="name" type="text" class="site-input" required>
+
+                <label for="customerPhone" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+                <input id="customerPhone" autocomplete="tel" maxlength="30" type="tel" class="site-input" required>
+
+                <label for="requestedBrand" data-ar="الشركة المصنعة" data-en="Brand">الشركة المصنعة</label>
+                <input id="requestedBrand" maxlength="50" type="text" class="site-input" required>
+
+                <label for="requestedModel" data-ar="موديل السيارة" data-en="Model">موديل السيارة</label>
+                <input id="requestedModel" maxlength="70" type="text" class="site-input" required>
+
+                <label for="requestedYear" data-ar="سنة الصنع" data-en="Year">سنة الصنع</label>
+                <input id="requestedYear" type="number" min="1990" max="2027" class="site-input" required>
+
+                <label for="budget" data-ar="الميزانية بالدينار الليبي" data-en="Budget in LYD">الميزانية بالدينار الليبي</label>
+                <input id="budget" type="number" min="1" class="site-input" required>
+
+                <label for="notes" data-ar="ملاحظات إضافية" data-en="Additional Notes">ملاحظات إضافية</label>
+                <textarea id="notes" class="site-input" rows="4"></textarea>
+
+                <button type="submit" class="gold-btn full-width space-top"
+                        data-ar="إرسال الطلب"
+                        data-en="Submit Request">
+                    إرسال الطلب
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    <section id="tracking" class="page section-padding">
+<div class="site-container">
+<h2 class="section-title" data-ar="تتبّع طلب الاستيراد" data-en="Track import order">تتبّع طلب الاستيراد</h2>
+<form class="custom-form center-block" style="max-width:40rem" onsubmit="return trackOrder(event)">
+<p data-ar="أدخل رقم الطلب ورقم الهاتف المسجّل." data-en="Enter your order number and registered phone.">أدخل رقم الطلب ورقم الهاتف المسجّل.</p>
+<label for="trackingCode" data-ar="رقم الطلب" data-en="Order number">رقم الطلب</label>
+<input id="trackingCode" class="site-input" dir="ltr" placeholder="1944Ma" maxlength="30" required>
+<label for="trackingPhone" data-ar="رقم الهاتف" data-en="Phone number">رقم الهاتف</label>
+<input id="trackingPhone" type="tel" autocomplete="tel" class="site-input" dir="ltr" maxlength="30" required>
+<button class="gold-btn full-width space-top" data-ar="عرض حالة الطلب" data-en="Show order status">عرض حالة الطلب</button>
+<div id="trackingResult" class="space-top" role="status" aria-live="polite"></div>
+</form>
+</div>
+</section>
+<section id="contact" class="page section-padding">
+
+        <div class="site-container">
+
+            <h2 class="section-title"
+                data-ar="تواصل معنا"
+                data-en="Contact Us">
+                تواصل معنا
+            </h2>
+
+            <div class="contact-layout">
+
+                <div>
+
+<h3>MA Auto Gallery</h3>
+<p data-ar="يسعدنا مساعدتك في اختيار سيارتك القادمة." data-en="We can help you choose your next vehicle.">يسعدنا مساعدتك في اختيار سيارتك القادمة.</p>
+<div class="contactMethods">
+<a href="tel:+218912930303"><span data-ar="اتصال مباشر" data-en="Call us">اتصال مباشر</span><strong dir="ltr">0912930303</strong></a>
+<a href="https://wa.me/218912930303" target="_blank" rel="noopener"><span>WhatsApp</span><strong dir="ltr">+218 91 293 0303</strong></a>
+<a href="mailto:moaiyed@maautogallery.com"><span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span><strong dir="ltr">moaiyed@maautogallery.com</strong></a>
+</div>
+<p data-ar="طرابلس، ليبيا" data-en="Tripoli, Libya">طرابلس، ليبيا</p>
+                    <iframe
+                        title="Tripoli Map"
+                        src="https://maps.google.com/maps?q=Tripoli%20Libya&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                        width="100%"
+                        height="300"
+                        style="border:0"
+                        loading="lazy">
+                    </iframe>
+
+                </div>
+
+                <div>
+
+                    <form id="contactForm" class="custom-form">
+<h3 data-ar="اترك لنا رسالة" data-en="Leave a message">اترك لنا رسالة</h3>
+
+<p id="contactStatus" role="status" aria-live="polite"></p>
+
+                        <label for="contactName" data-ar="الاسم" data-en="Name">الاسم</label>
+                        <input id="contactName" autocomplete="name" minlength="2" maxlength="80" type="text" class="site-input" required>
+
+                        <label for="contactEmail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                        <input id="contactEmail" autocomplete="email" maxlength="160" type="email" class="site-input" required>
+
+                        <label for="contactMessage" data-ar="الرسالة" data-en="Message">الرسالة</label>
+                        <textarea id="contactMessage" minlength="10" maxlength="2000" class="site-input" rows="5" required></textarea>
+
+                        <button type="submit" class="gold-btn full-width space-top"
+                                data-ar="إرسال الرسالة"
+                                data-en="Save message">
+                            إرسال الرسالة
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="login" class="page section-padding">
+
+        <div class="site-container">
+
+            <h2 class="section-title"
+                data-ar="تسجيل دخول الإدارة"
+                data-en="Admin Login">
+                تسجيل دخول الإدارة
+            </h2>
+
+            <form id="loginForm" class="custom-form">
+
+                <label for="username" data-ar="اسم المستخدم" data-en="Username">اسم المستخدم</label>
+                <input id="username" type="text" class="site-input" required>
+
+                <label for="password" data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+                <input id="password" type="password" class="site-input" required>
+
+                <button type="submit" class="gold-btn full-width space-top"
+                        data-ar="تسجيل الدخول"
+                        data-en="Login">
+                    تسجيل الدخول
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+        </div>
+    </section>
+
+    <section id="dashboard" class="page section-padding">
+
+        <div class="site-container">
+
+            <h2 class="section-title"
+                data-ar="لوحة التحكم"
+                data-en="Admin Dashboard">
+                لوحة التحكم
+            </h2>
+
+            <div id="dashboardStats" class="dashboard-grid space-bottom-large"></div>
+
+            <form id="carForm" class="custom-form">
+
+                <input type="hidden" id="editCarId">
+
+                <label for="carName" data-ar="اسم السيارة" data-en="Car Name">اسم السيارة</label>
+                <input id="carName" type="text" class="site-input" required>
+
+                <label for="carBrand" data-ar="الشركة" data-en="Brand">الشركة</label>
+                <input id="carBrand" type="text" class="site-input" required>
+
+                <label for="carYear" data-ar="سنة الصنع" data-en="Year">سنة الصنع</label>
+                <input id="carYear" type="number" min="1990" max="2027" class="site-input" required>
+
+                <label for="carPrice" data-ar="السعر" data-en="Price">السعر</label>
+                <input id="carPrice" type="number" min="1" class="site-input" required>
+
+                <label for="carMileage" data-ar="المسافة المقطوعة" data-en="Mileage">المسافة المقطوعة</label>
+                <input id="carMileage" type="number" min="0" class="site-input" required>
+
+                <label for="carEngine" data-ar="المحرك" data-en="Engine">المحرك</label>
+                <input id="carEngine" type="text" class="site-input" required>
+
+                <label for="carImage" data-ar="مسار الصورة" data-en="Image Path">مسار الصورة</label>
+                <input id="carImage" type="text" class="site-input" required>
+
+                <label for="carStatus" data-ar="حالة السيارة" data-en="Status">حالة السيارة</label>
+
+                <select id="carStatus" class="site-select">
+                    <option value="available" data-ar="متوفرة" data-en="Available">متوفرة</option>
+                    <option value="coming" data-ar="قادمة قريباً" data-en="Coming Soon">قادمة قريباً</option>
+                    <option value="reserved" data-ar="محجوزة" data-en="Reserved">محجوزة</option>
+                    <option value="sold" data-ar="مباعة" data-en="Sold">مباعة</option>
+                </select>
+
+                <button type="submit" class="gold-btn full-width space-top"
+                        data-ar="حفظ السيارة"
+                        data-en="Save Vehicle">
+                    حفظ السيارة
+                </button>
+
+            </form>
+
+            <div class="table-scroll space-top-large">
+
+                <table class="site-table">
+
+                    <thead>
+                        <tr>
+                            <th data-ar="السيارة" data-en="Vehicle">السيارة</th>
+                            <th data-ar="السنة" data-en="Year">السنة</th>
+                            <th data-ar="السعر" data-en="Price">السعر</th>
+                            <th data-ar="الحالة" data-en="Status">الحالة</th>
+                            <th data-ar="العمليات" data-en="Actions">العمليات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminCarsTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <h3 class="space-top-large" data-ar="طلبات الاستيراد" data-en="Import Requests">طلبات الاستيراد</h3>
+
+            <div class="table-scroll">
+                <table class="site-table">
+                    <tbody id="requestsTable"></tbody>
+                </table>
+            </div>
+
+            <h3 class="space-top-large" data-ar="رسائل العملاء" data-en="Customer Messages">رسائل العملاء</h3>
+
+            <div id="messagesContainer"></div>
+
+            <button id="logoutBtn" class="outline-btn space-top"
+                    data-ar="تسجيل الخروج"
+                    data-en="Logout">
+                تسجيل الخروج
+            </button>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="site-container center-text">
+
+        <h2 class="footer-logo">MA AUTO GALLERY</h2>
+
+        <p>LUXURY • PERFORMANCE • TRUST</p>
+
+        <div class="footer-links">
+            <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="#cars" data-ar="السيارات" data-en="Cars">السيارات</a>
+            <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+            <a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
+        </div>
+
+        <hr>
+
+        <p>© 2026 MA Auto Gallery. All Rights Reserved.</p>
+
+    </div>
+
+</footer>
+
+<div id="notification" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
